@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wadi Burgers Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --orange: #FF6B00;
+    --orange-light: #FF8C2F;
+    --orange-dark: #C04E00;
+    --black: #0D0D0D;
+    --dark: #141414;
+    --dark2: #1C1C1C;
+    --dark3: #252525;
+    --gray: #888;
+    --white: #F5F0E8;
+    --divider: rgba(255,107,0,0.2);
+  }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 0 60px;
+  }
+
+  /* HEADER */
+  .header {
+    position: relative;
+    text-align: center;
+    padding: 60px 20px 40px;
+    overflow: hidden;
+    background: var(--dark);
+    border-bottom: 3px solid var(--orange);
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% -20%, rgba(255,107,0,0.25) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .logo-badge {
+    display: inline-block;
+    background: var(--orange);
+    color: var(--black);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    padding: 5px 14px;
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  h1.brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 12vw, 100px);
+    letter-spacing: 6px;
+    line-height: 0.9;
+    color: var(--white);
+    text-shadow: 0 0 60px rgba(255,107,0,0.4);
+  }
+  h1.brand span { color: var(--orange); }
+  .tagline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    letter-spacing: 5px;
+    color: var(--gray);
+    margin-top: 14px;
+    text-transform: uppercase;
+  }
+  .header-deco {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .header-deco span { height: 1px; width: 60px; background: var(--orange); display: block; }
+  .header-deco i { color: var(--orange); font-size: 18px; }
+
+  /* SECTION HEADERS */
+  .section {
+    padding: 0 20px;
+    margin-top: 48px;
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--orange);
+    line-height: 1;
+    min-width: 40px;
+    opacity: 0.35;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 3px;
+    color: var(--white);
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--divider);
+  }
+
+  /* MENU GRID */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .menu-grid.single { grid-template-columns: 1fr; }
+
+  .item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 14px;
+    background: var(--dark2);
+    transition: background 0.15s;
+    gap: 12px;
+  }
+  .item:hover { background: var(--dark3); }
+  .item-name {
+    font-size: 13px;
+    color: var(--white);
+    flex: 1;
+    opacity: 0.88;
+  }
+  .item-price {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--orange-light);
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+  }
+  .item.featured {
+    background: rgba(255,107,0,0.08);
+    border-left: 3px solid var(--orange);
+  }
+  .item.featured .item-name { opacity: 1; font-weight: 600; }
+
+  /* DRINKS LAYOUT */
+  .drinks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2px;
+  }
+
+  /* CATEGORY PILLS */
+  .cat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    background: rgba(255,107,0,0.15);
+    color: var(--orange-light);
+    padding: 2px 8px;
+    border-radius: 2px;
+    display: inline-block;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  /* DIVIDER */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--orange-dark), transparent);
+    margin: 0 20px;
+    margin-top: 48px;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    margin-top: 60px;
+    padding: 32px 20px;
+    border-top: 1px solid var(--divider);
+  }
+  footer p { color: var(--gray); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+  footer .brand-sm { color: var(--orange); font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 4px; display: block; margin-bottom: 6px; }
+
+  /* PRICE LEGEND */
+  .currency-note {
+    font-size: 11px;
+    color: var(--gray);
+    text-align: right;
+    padding: 0 20px;
+    margin-top: -10px;
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 560px) {
+    .menu-grid { grid-template-columns: 1fr; }
+    h1.brand { font-size: 68px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo-badge">EST. IN OMAN</div>
+  <h1 class="brand">WADI<br><span>BURGERS</span></h1>
+  <p class="tagline">Crafted with fire &bull; Served with pride</p>
+  <div class="header-deco">
+    <span></span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+    <span></span>
+  </div>
+</header>
+
+<p class="currency-note" style="margin-top:20px">All prices in OMR</p>
+
+<!-- 1. SIGNATURE BURGERS -->
+<section class="section">
+  <div class="section-head">
+    <span class="section-num">01</span>
+    <span class="section-title">Wadi Signature Burgers</span>
+    <span class="section-line"></span>
+  </div>
+  <div class="menu-grid">
+    <div class="item featured"><span class="item-name">Wadi Mexican Beef Burger</span><span class="item-price">1.300</span></div>
+    <div class="item featured"><span class="item-name">Wadi Classic Beef Burger</span><span class="item-price">1.300</span></div>
+    <div class="item featured"><span class="item-name">Wadi Spicy Beef Burger</span><span class="item-price">1.300</span></div>
+    <div class="item featured"><span class="item-name">Wadi Mini Beef Burger (2 pcs)</span><span class="item-price">1.300</span></div>
+    <div class="item featured"><span class="item-name">Wadi Gold Beef Burger</span><span class="item-price">1.400</span></div>
+    <div class="item featured"><span class="item-name">Wadi Mushroom Beef Burger</span><span class="item-price">1.500</span></div>
+    <div class="item featured"><span class="item-name">Wadi BBQ Beef Burger</span><span class="item-price">1.600</span></div>
+    <div class="item featured"><span class="item-name">Wadi Extra Crunchy Chicken Burger</span><span class="item-price">1.500</span></div>
+    <div class="item featured"><span class="item-name">Wadi Mini Zinger Burgers (2 pcs)</span><span class="item-price">1.200</span></div>
+  </div>
+</section>
+
+<!-- 2. WADI BURGERS -->
+<section class="section">
+  <div class="section-head">
+    <span class="section-num">02</span>
+    <span class="section-title">Wadi Burgers</span>
+    <span class="section-line"></span>
+  </div>
+  <div class="menu-grid">
+    <div class="item"><span class="item-name">Vegetable Burger</span><span class="item-price">0.600</span></div>
+    <div class="item"><span class="item-name">Khaleeji Burger (with Cheese)</span><span class="item-price">0.700</span></div>
+    <div class="item"><span class="item-name">Zinger Burger (with Cheese)</span><span class="item-price">0.800</span></div>
+    <div class="item"><span class="item-name">Dubai Burger</span><span class="item-price">0.800</span></div>
+    <div class="item"><span class="item-name">Chicken Steak Burger</span><span class="item-price">1.000</span></div>
+    <div class="item"><span class="item-name">Grilled Chicken Burger</span><span class="item-price">1.200</span></div>
+    <div class="item"><span class="item-name">Chicken Cheetos Burger</span><span class="item-price">1.400</span></div>
+    <div class="item"><span class="item-name">Beef Cheetos Burger</span><span class="item-price">1.600</span></div>
+    <div class="item"><span class="item-name">Signature Beef Burger (Double Patty)</span><span class="item-price">1.800</span></div>
+    <div class="item"><span class="item-name">Special Texas Style Beef Burger</span><span class="item-price">2.500</span></div>
+  </div>
+</section>
+
+<!-- 3. COMBOS -->
+<section class="section">
+  <div class="section-head">
+    <span class="section-num">03</span>
+    <span class="section-title">Burger Combos &amp; Items</span>
+    <span class="section-line"></span>
+  </div>
+  <div class="menu-grid">
+    <div class="item"><span class="item-name">Hot Dog Burger (with Cheese)</span><span class="item-price">0.600</span></div>
+    <div class="item"><span class="item-name">Zinger Combo</span><span class="item-price">0.800</span></div>
+    <div class="item"><span class="item-name">Mathafi Combo (with Cheese)</span><span class="item-price">0.800</span></div>
+    <div class="item"><span class="item-name">Prawns Combo Burger</span><span class="item-price">0.800</span></div>
+  </div>
+</section>
+
+<!-- 4. FRIES & SIDES -->
+<section class="section">
+  <div class="section-head">
+    <span class="section-num">04</span>
+    <span class="section-title">Special Fries &amp; Sides</span>
+    <span class="section-line"></span>
+  </div>
+  <div class="menu-grid">
+    <div class="item"><span class="item-name">Classic French Fries</span><span class="item-price">0.500</span></div>
+    <div class="item"><span class="item-name">Cheese Fries</span><span class="item-price">0.600</span></div>
+    <div class="item"><span class="item-name">Chicken Nuggets (5 pcs) with Dynamite Sauce</span><span class="item-price">0.800</span></div>
+    <div class="item"><span class="item-name">Mozzarella Cheese Sticks</span><span class="item-price">1.000</span></div>
+    <div class="item"><span class="item-name">Onion Rings</span><span class="item-price">1.000</span></div>
+    <div class="item"><span class="item-name">Beef Fries</span><span class="item-price">1.300</span></div>
+    <div class="item"><span class="item-name">Chicken Cheese Fries</span><span class="item-price">1.300</span></div>
+    <div class="item"><span class="item-name">Dynamite Chicken</span><span class="item-price">1.300</span></div>
+    <div class="item"><span class="item-name">Dynamite Shrimps</span><span class="item-price">1.300</span></div>
+    <div class="item"><span class="item-name">BBQ Chicken Wings (5 pcs)</span><span class="item-price">1.300</span></div>
+    <div class="item"><span class="item-name">Buffalo Chicken Wings (5 pcs)</span><span class="item-price">1.300</span></div>
+    <div class="item"><span class="item-name">Chicken Strips (3 pcs)</span><span class="item-price">1.300</span></div>
+    <div class="item"><span class="item-name">Beef Cheetos Fries</span><span class="item-price">1.500</span></div>
+    <div class="item"><span class="item-name">Chicken Cheetos Fries</span><span class="item-price">1.500</span></div>
+    <div class="item featured"><span class="item-name">Wadi Special Fries</span><span class="item-price">1.700</span></div>
+  </div>
+</section>
+
+<!-- 5. PASTA -->
+<section class="section">
+  <div class="section-head">
+    <span class="section-num">05</span>
+    <span class="section-title">Special Pasta</span>
+    <span class="section-line"></span>
+  </div>
+  <div class="menu-grid">
+    <div class="item"><span class="item-name">Pink Chicken Pasta</span><span class="item-price">1.500</span></div>
+    <div class="item"><span class="item-name">Pink Mac &amp; Cheetos Pasta</span><span class="item-price">1.500</span></div>
+    <div class="item"><span class="item-name">Chicken Pink Pasta Cheetos</span><span class="item-price">1.500</span></div>
+    <div class="item"><span class="item-name">Pink Pasta with Chips Oman</span><span class="item-price">1.500</span></div>
+    <div class="item"><span class="item-name">Pink Pasta with Chips Amwaj</span><span class="item-price">1.500</span></div>
+    <div class="item"><span class="item-name">Pink Pasta Doritos</span><span class="item-price">1.500</span></div>
+    <div class="item"><span class="item-name">White Sauce Pasta</span><span class="item-price">1.500</span></div>
+  </div>
+</section>
+
+<!-- 6. CLUB SANDWICHES -->
+<section class="section">
+  <div class="section-head">
+    <span class="section-num">06</span>
+    <span class="section-title">Club Sandwiches</span>
+    <span class="section-line"></span>
+  </div>
+  <div class="menu-grid">
+    <div class="item"><span class="item-name">Hot Dog Club</span><span class="item-price">0.900</span></div>
+    <div class="item"><span class="item-name">Zinger Club</span><span class="item-price">1.000</span></div>
+    <div class="item"><span class="item-name">Khaleeji Club</span><span class="item-price">1.000</span></div>
+    <div class="item"><span class="item-name">Eggs Club</span><span class="item-price">1.000</span></div>
+    <div class="item"><span class="item-name">Falafel Club</span><span class="item-price">1.000</span></div>
+    <div class="item"><span class="item-name">Mathafi Club</span><span class="item-price">1.200</span></div>
+    <div class="item"><span class="item-name">Prawns Club</span><span class="item-price">1.200</span></div>
+    <div class="item featured"><span class="item-name">Special Club</span><span class="item-price">1.500</span></div>
+  </div>
+</section>
+
+<!-- 7. ARABIC TORTILLA -->
+<section class="section">
+  <div class="section-head">
+    <span class="section-num">07</span>
+    <span class="section-title">Special Arabic Tortilla</span>
+    <span class="section-line"></span>
+  </div>
+  <div class="menu-grid">
+    <div class="item"><span class="item-name">Hot Dog Wrap</span><span class="item-price">0.600</span></div>
+    <div class="item"><span class="item-name">Falafel Wrap</span><span class="item-price">0.600</span></div>
+    <div class="item"><span class="item-name">Mini Twister</span><span class="item-price">0.800</span></div>
+    <div class="item"><span class="item-name">Mathafi Wrap</span><span class="item-price">0.800</span></div>
+    <div class="item"><span class="item-name">Zinger Twister</span><span class="item-price">1.000</span></div>
+    <div class="item"><span class="item-name">Fajita Wrap</span><span class="item-price">1.000</span></div>
+    <div class="item featured"><span class="item-name">Special Steak Tortilla</span><span class="item-price">1.500</span></div>
+  </div>
+</section>
+
+<!-- 8. PARATHA SANDWICHES -->
+<section class="section">
+  <div class="section-head">
+    <span class="section-num">08</span>
+    <span class="section-title">Paratha Sandwiches</span>
+    <span class="section-line"></span>
+  </div>
+  <div class="menu-grid">
+    <div class="item"><span class="item-name">Egg Paratha</span><span class="item-price">0.300</span></div>
+    <div class="item"><span class="item-name">Hot Dog Paratha</span><span class="item-price">0.300</span></div>
+    <div class="item"><span class="item-name">Oman Chips Paratha</span><span class="item-price">0.300</span></div>
+    <div class="item"><span class="item-name">Falafel Paratha</span><span class="item-price">0.300</span></div>
+    <div class="item"><span class="item-name">Chili Paratha</span><span class="item-price">0.500</span></div>
+    <div class="item"><span class="item-name">Francisco Paratha</span><span class="item-price">0.500</span></div>
+    <div class="item"><span class="item-name">Mathafi Paratha</span><span class="item-price">0.700</span></div>
+    <div class="item"><span class="item-name">Shrimp Paratha</span><span class="item-price">0.700</span></div>
+    <div class="item"><span class="item-name">Zinger Paratha</span><span class="item-price">0.800</span></div>
+  </div>
+</section>
+
+<!-- 9. BROASTED CHICKEN -->
+<section class="section">
+  <div class="section-head">
+    <span class="section-num">09</span>
+    <span class="section-title">Special Broasted Chicken</span>
+    <span class="section-line"></span>
+  </div>
+  <div class="menu-grid">
+    <div class="item"><span class="item-name">Snack Meal (Broasted)</span><span class="item-price">1.000</span></div>
+    <div class="item"><span class="item-name">Broasted Fillet</span><span class="item-price">1.500</span></div>
+    <div class="item"><span class="item-name">Dinner Meal (Broasted)</span><span class="item-price">1.800</span></div>
+    <div class="item featured"><span class="item-name">Special Pack (Broasted)</span><span class="item-price">3.000</span></div>
+    <div class="item featured"><span class="item-name">Jumbo Meal (Broasted)</span><span class="item-price">3.600</span></div>
+    <div class="item featured"><span class="item-name">Mini Family Meal (Broasted)</span><span class="item-price">5.000</span></div>
+  </div>
+</section>
+
+<!-- 10 & 11: VEGETARIAN -->
+<section class="section">
+  <div class="section-head">
+    <span class="section-num">10</span>
+    <span class="section-title">Vegetarian Selections</span>
+    <span class="section-line"></span>
+  </div>
+  <div class="cat-label" style="margin: 0 0 8px">Paratha</div>
+  <div class="menu-grid" style="margin-bottom:16px">
+    <div class="item"><span class="item-name">Plain Paratha</span><span class="item-price">0.100</span></div>
+    <div class="item"><span class="item-name">Aloo Paratha</span><span class="item-price">0.200</span></div>
+    <div class="item"><span class="item-name">Cheese Paratha</span><span class="item-price">0.300</span></div>
+  </div>
+  <div class="cat-label">Sandwiches</div>
+  <div class="menu-grid">
+    <div class="item"><span class="item-name">Bombay Sandwich</span><span class="item-price">0.400</span></div>
+    <div class="item"><span class="item-name">Veg Cheese Grill Sandwich</span><span class="item-price">0.600</span></div>
+    <div class="item"><span class="item-name">Masala Cheese Grill Sandwich</span><span class="item-price">0.600</span></div>
+    <div class="item"><span class="item-name">Cheese Chilly Toast Sandwich</span><span class="item-price">0.700</span></div>
+    <div class="item"><span class="item-name">Corn Cheese Toast Sandwich</span><span class="item-price">0.700</span></div>
+    <div class="item"><span class="item-name">Chocolate Toast Sandwich</span><span class="item-price">0.600</span></div>
+    <div class="item"><span class="item-name">Chocolate Banana Sandwich</span><span class="item-price">0.700</span></div>
+    <div class="item"><span class="item-name">Melting Cheese Sandwich</span><span class="item-price">0.800</span></div>
+    <div class="item"><span class="item-name">Melting Three Cheese Sandwich</span><span class="item-price">0.900</span></div>
+  </div>
+</section>
+
+<!-- 12. SOUTH INDIAN -->
+<section class="section">
+  <div class="section-head">
+    <span class="section-num">11</span>
+    <span class="section-title">South Indian</span>
+    <span class="section-line"></span>
+  </div>
+  <div class="cat-label" style="margin-bottom:8px">Dosa</div>
+  <div class="menu-grid" style="margin-bottom:16px">
+    <div class="item"><span class="item-name">Plain Dosa</span><span class="item-price">0.300</span></div>
+    <div class="item"><span class="item-name">Set Dosa (3 pcs)</span><span class="item-price">0.300</span></div>
+    <div class="item"><span class="item-name">Masala Dosa</span><span class="item-price">0.500</span></div>
+    <div class="item"><span class="item-name">Cheese Masala Dosa</span><span class="item-price">0.700</span></div>
+    <div class="item"><span class="item-name">Mysore Masala Dosa</span><span class="item-price">0.600</span></div>
+    <div class="item"><span class="item-name">Mysore Cheese Masala Dosa</span><span class="item-price">0.800</span></div>
+    <div class="item"><span class="item-name">Spring Dosa</span><span class="item-price">0.700</span></div>
+    <div class="item"><span class="item-name">Spring Cheese Dosa / Pizza Dosa</span><span class="item-price">0.800</span></div>
+    <div class="item"><span class="item-name">Jini Dosa / Cap Dosa</span><span class="item-price">0.700</span></div>
+    <div class="item"><span class="item-name">Paneer Masala / Paneer Cheese Dosa</span><span class="item-price">0.800</span></div>
+    <div class="item"><span class="item-name">Paper Dosa</span><span class="item-price">0.700</span></div>
+    <div class="item"><span class="item-name">Rava Dosa Plain</span><span class="item-price">0.600</span></div>
+    <div class="item"><span class="item-name">Rava Masala Dosa</span><span class="item-price">0.700</span></div>
+    <div class="item"><span class="item-name">Rava Cheese Masala Dosa</span><span class="item-price">0.800</span></div>
+    <div class="item"><span class="item-name">Rava Garlic Masala Dosa</span><span class="item-price">0.700</span></div>
+    <div class="item"><span class="item-name">Rava Garlic Cheese Masala Dosa</span><span class="item-price">0.800</span></div>
+    <div class="item"><span class="item-name">Rava Onion Masala Dosa</span><span class="item-price">0.800</span></div>
+    <div class="item"><span class="item-name">Onion / Tomato Uttapam</span><span class="item-price">0.700</span></div>
+    <div class="item"><span class="item-name">Mix Uttapam / Masala Uttapam</span><span class="item-price">0.800</span></div>
+  </div>
+  <div class="cat-label" style="margin-bottom:8px">Idli &amp; Vada</div>
+  <div class="menu-grid">
+    <div class="item"><span class="item-name">Idli Set (3 pcs)</span><span class="item-price">0.300</span></div>
+    <div class="item"><span class="item-name">Idli - Vada Set (2+1)</span><span class="item-price">0.400</span></div>
+    <div class="item"><span class="item-name">Vada Set (3 pcs)</span><span class="item-price">0.500</span></div>
+    <div class="item"><span class="item-name">Malgapodi Idli (3 pcs)</span><span class="item-price">0.500</span></div>
+    <div class="item"><span class="item-name">Ghee Idli (3 pcs)</span><span class="item-price">0.600</span></div>
+  </div>
+</section>
+
+<!-- 13. SNACKS -->
+<section class="section">
+  <div class="section-head">
+    <span class="section-num">12</span>
+    <span class="section-title">Snacks</span>
+    <span class="section-line"></span>
+  </div>
+  <div class="menu-grid">
+    <div class="item"><span class="item-name">Mumbai Vada Pav / Samosa Pav</span><span class="item-price">0.200</span></div>
+    <div class="item"><span class="item-name">Aloo Vada / Samosa (1 pc)</span><span class="item-price">0.100</span></div>
+    <div class="item"><span class="item-name">Bread Cutlet</span><span class="item-price">0.200</span></div>
+    <div class="item"><span class="item-name">Onion / Mix Plate Bhajia</span><span class="item-price">0.400</span></div>
+    <div class="item"><span class="item-name">Sabu Dana Tikki (3 pcs)</span><span class="item-price">0.400</span></div>
+    <div class="item"><span class="item-name">Farali Pattice (3 pcs)</span><span class="item-price">0.400</span></div>
+    <div class="item"><span class="item-name">Dal Wada (3 pcs)</span><span class="item-price">0.400</span></div>
+    <div class="item"><span class="item-name">Veg Roll</span><span class="item-price">0.500</span></div>
+    <div class="item"><span class="item-name">Aloo Cheese Roll</span><span class="item-price">0.600</span></div>
+  </div>
+</section>
+
+<!-- DRINKS SECTIONS -->
+<section class="section">
+  <div class="section-head">
+    <span class="section-num">13</span>
+    <span class="section-title">Drinks &amp; Refreshments</span>
+    <span class="section-line"></span>
+  </div>
+
+  <div class="cat-label" style="margin-bottom:8px">Hot Drinks</div>
+  <div class="menu-grid" style="margin-bottom:20px">
+    <div class="item"><span class="item-name">Kadak Chai</span><span class="item-price">0.100</span></div>
+    <div class="item"><span class="item-name">Masala Chai</span><span class="item-price">0.150</span></div>
+    <div class="item"><span class="item-name">Black Coffee</span><span class="item-price">0.100</span></div>
+    <div class="item"><span class="item-name">Milk Coffee</span><span class="item-price">0.200</span></div>
+    <div class="item"><span class="item-name">Lemon / Green / Black Tea</span><span class="item-price">0.200</span></div>
+    <div class="item"><span class="item-name">Boost / Hot Chocolate / Bournvita</span><span class="item-price">0.250</span></div>
+  </div>
+
+  <div class="cat-label" style="margin-bottom:8px">Fresh Juices &amp; Crystal Drinks</div>
+  <div class="menu-grid" style="margin-bottom:20px">
+    <div class="item"><span class="item-name">Orange Juice</span><span class="item-price">0.500 / 0.700 / 1.000</span></div>
+    <div class="item"><span class="item-name">Mango Juice</span><span class="item-price">0.500 / 0.700 / 1.000</span></div>
+    <div class="item"><span class="item-name">Crystal Oman Juice</span><span class="item-price">0.500 / 0.700 / 1.000</span></div>
+    <div class="item"><span class="item-name">Dala Banaat</span><span class="item-price">0.500 / 0.700 / 1.000</span></div>
+    <div class="item"><span class="item-name">Awar Qalb</span><span class="item-price">0.500 / 0.700 / 1.000</span></div>
+    <div class="item"><span class="item-name">Fadetak</span><span class="item-price">0.500 / 0.700 / 1.000</span></div>
+    <div class="item"><span class="item-name">Abood</span><span class="item-price">0.500 / 0.700 / 1.000</span></div>
+    <div class="item"><span class="item-name">Banana Shake</span><span class="item-price">0.500 / 0.700</span></div>
+  </div>
+
+  <div class="cat-label" style="margin-bottom:8px">Special Milkshakes</div>
+  <div class="menu-grid" style="margin-bottom:20px">
+    <div class="item featured"><span class="item-name">Nutella Shake</span><span class="item-price">0.800 / 1.000</span></div>
+    <div class="item featured"><span class="item-name">Ice Coffee Shake</span><span class="item-price">0.800 / 1.000</span></div>
+    <div class="item featured"><span class="item-name">Kit Kat Shake</span><span class="item-price">0.800 / 1.000</span></div>
+    <div class="item featured"><span class="item-name">Snickers Shake</span><span class="item-price">0.800 / 1.000</span></div>
+    <div class="item featured"><span class="item-name">Oreo Shake</span><span class="item-price">0.800 / 1.000</span></div>
+  </div>
+
+  <div class="cat-label" style="margin-bottom:8px">Mojitos &amp; Soft Drinks</div>
+  <div class="menu-grid">
+    <div class="item"><span class="item-name">Blue Sky</span><span class="item-price">0.700 / 1.000</span></div>
+    <div class="item"><span class="item-name">Strawberry Mojito</span><span class="item-price">0.700 / 1.000</span></div>
+    <div class="item"><span class="item-name">Passion Mojito</span><span class="item-price">0.700 / 1.000</span></div>
+    <div class="item"><span class="item-name">Shinas Mojito</span><span class="item-price">0.700 / 1.000</span></div>
+    <div class="item"><span class="item-name">Mint Margarita</span><span class="item-price">0.700 / 1.000</span></div>
+    <div class="item"><span class="item-name">Soft Drinks Can 330ml</span><span class="item-price">0.300</span></div>
+    <div class="item"><span class="item-name">Soft Drinks Bottle 1.5L</span><span class="item-price">0.800</span></div>
+    <div class="item"><span class="item-name">Mineral Water 500ml</span><span class="item-price">0.100</span></div>
+    <div class="item"><span class="item-name">Mineral Water 1.5L</span><span class="item-price">0.200</span></div>
+  </div>
+</section>
+
+<footer>
+  <span class="brand-sm">WADI BURGERS</span>
+  <p>Crafted fresh &bull; Every order made with pride</p>
+</footer>
+
+</body>
+</html>
